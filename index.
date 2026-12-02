@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توصيل النغاميش - كابتن بيشوي بسطه</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f1ea;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background-color: #6b4423;
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+        }
+        .hero-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+            background-color: #fdf8f2;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 20px;
+            flex: 1;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+        }
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #fff;
+        }
+        .price-box {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 19px;
+            font-weight: bold;
+            color: #2e7d32;
+            border: 1px dashed #2e7d32;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #6b4423;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background-color: #523319;
+        }
+        /* شاشة التتبع */
+        #tracking-screen {
+            display: none;
+            text-align: center;
+            padding-top: 20px;
+        }
+        .loader {
+            font-size: 55px;
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .driver-info {
+            background: #fdf8f2;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 2px solid #6b4423;
+            text-align: right;
+        }
+        .driver-info h3 {
+            margin-top: 0;
+            color: #6b4423;
+            text-align: center;
+        }
+        .driver-info p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        footer {
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+            color: #777;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <!-- صورة الحمارة في الواجهة مع صورة احتياطية مدمجة في حالة انقطاع الإنترنت -->
+        <img class="hero-img" 
+             src="https://unsplash.com" 
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23fdf8f2%22/><text x=%2250%22 y=%2265%22 font-size=%2255%22 text-anchor=%22middle%22>🫏</text></svg>'" 
+             alt="صورة الحمارة">
+        <h1>توصيل النغاميش السريع</h1>
+        <p>خدمة توصيل موثوقة بين دير النغاميش والخيام والنغاميش</p>
+    </header>
+
+    <!-- شاشة الحجز -->
+    <div class="content" id="booking-screen">
+        <div class="form-group">
+            <label>📍 منطقة الاستلام (من أين؟)</label>
+            <select id="pickup">
+                <option value="">-- اختر منطقة الاستلام --</option>
+                <option value="دير النغاميش">دير النغاميش</option>
+                <option value="الخيام">الخيام</option>
+                <option value="النغاميش">النغاميش</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>🏁 منطقة التوصيل (إلى أين؟)</label>
+            <select id="dropoff">
+                <option value="">-- اختر منطقة التوصيل --</option>
+                <option value="دير النغاميش">دير النغاميش</option>
+                <option value="الخيام">الخيام</option>
+                <option value="النغاميش">النغاميش</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>📝 تفاصيل العنوان أو الطلب (اختياري)</label>
+            <input type="text" id="notes" placeholder="مثال: بجوار المسجد / توصيل طلبات">
+        </div>
+
+        <div class="price-box">
+            سعر التوصيل الموحد: <span>20</span> جنيه 💵
+        </div>
+
+        <button onclick="requestDonkey()">اطلب التوصيل الآن 🫏</button>
+    </div>
+
+    <!-- شاشة التتبع -->
+    <div class="content" id="tracking-screen">
+        <div class="loader">🫏💨</div>
+        <h2 id="status-text">جاري إبلاغ الكابتن بطلبك...</h2>
+        
+        <div class="driver-info" id="driver-card" style="display: none;">
+            <h3>✅ تم قبول طلبك!</h3>
+            <p><strong>👤 اسم الكابتن:</strong> بيشوي بسطه</p>
+            <p><strong>📍 من:</strong> <span id="show-pickup"></span></p>
+            <p><strong>🏁 إلى:</strong> <span id="show-dropoff"></span></p>
+            <p><strong>💰 التكلفة:</strong> 20 جنيه</p>
+            <p><strong>⏱️ الحالة:</strong> الكابتن في الطريق إليك الآن</p>
+            
+            <button onclick="cancelOrder()" style="background-color: #c62828; margin-top: 15px;">إلغاء الطلب</button>
+        </div>
+    </div>
+
+    <footer>
+        خدمة توصيل دير النغاميش • الخيام • النغاميش
+    </footer>
+</div>
+
+<script>
+    function requestDonkey() {
+        const pickup = document.getElementById('pickup').value;
+        const dropoff = document.getElementById('dropoff').value;
+
+        if (!pickup || !dropoff) {
+            alert("من فضلك اختر منطقة الاستلام ومنطقة التوصيل أولاً!");
+            return;
+        }
+
+        // عرض المناطق المختارة في شاشة التتبع
+        document.getElementById('show-pickup').innerText = pickup;
+        document.getElementById('show-dropoff').innerText = dropoff;
+
+        // الانتقال لشاشة التتبع
+        document.getElementById('booking-screen').style.display = 'none';
+        document.getElementById('tracking-screen').style.display = 'block';
+
+        // محاكاة قبول الطلب بعد ثانيتين
+        setTimeout(() => {
+            document.getElementById('status-text').innerText = "الكابتن بيشوي بسطه في الطريق إليك!";
+            document.getElementById('driver-card').style.display = 'block';
+        }, 2000);
+    }
+
+    function cancelOrder() {
+        document.getElementById('tracking-screen').style.display = 'none';
+        document.getElementById('driver-card').style.display = 'none';
+        document.getElementById('status-text').innerText = "جاري إبلاغ الكابتن بطلبك...";
+        document.getElementById('booking-screen').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
